@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>v5.4 → v6.1: что изменилось в оценке демо ПРОГРЕСС</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine:#7D1531; --ink:#1B1B1D; --mut:#8C8A8E; --mut-2:#B7B4B8;
+    --line:#E9E7E9; --line-2:#F1EFF1; --bg:#FFFFFF; --tint:#FBF9FA;
+    --green:#1F7A4D; --amber:#B26A00; --red:#B01E32;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--tint);color:var(--ink);
+    font-family:"Golos Text",-apple-system,Segoe UI,Roboto,sans-serif;
+    font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .sheet{max-width:860px;margin:26px auto;background:var(--bg);
+    border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    box-shadow:0 1px 2px rgba(0,0,0,.03),0 14px 40px rgba(50,10,25,.05)}
+  .pad{padding:38px 44px}
+  .top{display:flex;align-items:center;gap:10px}
+  .logo{display:inline-flex;width:28px;height:28px;border-radius:8px;background:var(--wine);
+    color:#fff;align-items:center;justify-content:center;font-weight:700;font-size:17px;line-height:1}
+  .wordmark{font-weight:700;font-size:16px;letter-spacing:.01em}
+  .top .tail{margin-left:auto;font-size:12px;color:var(--mut)}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:600}
+  h1{font-weight:700;font-size:25px;line-height:1.2;margin:16px 0 6px;letter-spacing:-.01em}
+  .sub{font-size:14px;color:var(--mut);margin:0}
+  .sub b{color:var(--ink);font-weight:600}
+
+  .versus{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;
+    margin:28px 0 8px}
+  .vcard{border:1px solid var(--line);border-radius:16px;padding:20px 22px;text-align:center}
+  .vcard .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600}
+  .vcard .pct{font-size:38px;font-weight:700;letter-spacing:-.02em;margin:8px 0 2px}
+  .vcard .of{font-size:12.5px;color:var(--mut)}
+  .vcard .zone{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;margin-top:10px}
+  .vcard .zone .dot{width:7px;height:7px;border-radius:50%}
+  .arrow{font-size:26px;color:var(--mut-2)}
+  .delta{text-align:center;font-size:13px;color:var(--red);font-weight:600;margin:10px 0 0}
+
+  .block{margin-top:34px}
+  .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);
+    font-weight:600;margin-bottom:12px}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);
+    font-weight:600;padding:0 10px 8px;border-bottom:1.5px solid var(--line)}
+  td{padding:11px 10px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.k{font-weight:600;color:var(--ink);white-space:nowrap}
+  td.old{color:var(--mut)}
+  td.new{color:var(--ink)}
+
+  .why{display:grid;gap:12px}
+  .wi{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);
+    border-radius:13px;padding:15px 18px;background:var(--tint)}
+  .wi .n{font-weight:700;font-size:17px;color:var(--wine);line-height:1.3;min-width:18px}
+  .wi p{margin:0;font-size:13.5px}
+  .wi p b{font-weight:600}
+  .wi.crit{background:#FBF0F1;border-color:#F0DCE0}
+  .wi.crit .n{color:var(--red)}
+
+  .pc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .panel{border-radius:16px;padding:18px 20px;border:1px solid var(--line)}
+  .panel .t{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:10px}
+  .panel .row{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:8px}
+  .panel .row:last-child{margin-bottom:0}
+  .panel .row b{color:var(--ink)}
+  .panel .row span{color:var(--mut)}
+
+  .fn{font-size:12px;color:var(--mut);margin-top:10px}
+
+  @media (max-width:640px){
+    .pad{padding:26px 22px}
+    .versus{grid-template-columns:1fr;gap:10px}
+    .arrow{transform:rotate(90deg);justify-self:center}
+    .pc{grid-template-columns:1fr}
+    table{font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="pad">
+    <div class="top">
+      <span class="logo">D</span><span class="wordmark">doczilla</span>
+      <span class="tail">AI-ревьюер демо · методология</span>
+    </div>
+    <div class="eyebrow" style="margin-top:22px">Сравнение промптов ревьюера</div>
+    <h1>v5.4 → v6.1: одно и то же демо, разная оценка</h1>
+    <p class="sub">Демо: <b>Кристина (BDM)</b> · <b>ООО «ПРОГРЕСС»</b> · 20.11.2026 — один и тот же звонок, прогнанный через старую и новую версию промпта ревьюера.</p>
+
+    <div class="versus">
+      <div class="vcard">
+        <div class="tag">Промпт v5.4</div>
+        <div class="pct" style="color:var(--green)">77,5%</div>
+        <div class="of">79 из 102 баллов</div>
+        <div class="zone"><span class="dot" style="background:#1F7A4D"></span>Высокий уровень · зелёная зона</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="vcard">
+        <div class="tag">Промпт v6.1</div>
+        <div class="pct" style="color:var(--amber)">61,5%</div>
+        <div class="of">67 из 109 баллов</div>
+        <div class="zone"><span class="dot" style="background:#B26A00"></span>Развивается · жёлтая зона</div>
+      </div>
+    </div>
+    <p class="delta">−16 процентных пунктов на одном и том же транскрипте — демо не изменилось, изменилась рубрика</p>
+
+    <div class="block">
+      <div class="lbl">Что изменилось в самой рубрике</div>
+      <table>
+        <tr><th>Параметр</th><th>v5.4</th><th>v6.1</th></tr>
+        <tr><td class="k">Максимум блока А</td><td class="old">57 баллов</td><td class="new">64 балла</td></tr>
+        <tr><td class="k">Структура блока Б</td><td class="old">5 модулей: Конструктор (20) · AI-проверка (15) · Согласование (15) · Чат AI (10) · Ассистенты (10)</td><td class="new">3 ядра: Конструктор (20) · Doczilla AI (25) · Согласование (15)</td></tr>
+        <tr><td class="k">Границы зелёной зоны</td><td class="old">от 75%</td><td class="new">от 86%</td></tr>
+        <tr><td class="k">Границы красной зоны</td><td class="old">до 50%</td><td class="new">до 61%</td></tr>
+        <tr><td class="k">Критичные провалы</td><td class="old">отсутствуют как механизм</td><td class="new">КП-1/2/3 — обнуляют свой критерий и ставят жёсткий потолок зоны независимо от остальной арифметики</td></tr>
+        <tr><td class="k">Новые обязательные блоки</td><td class="old">—</td><td class="new">автозаполнение из файла клиента, протокол разногласий по участникам, свод по боли перед закрытием</td></tr>
+      </table>
+    </div>
+
+    <div class="block">
+      <div class="lbl">Почему именно на этом демо упал балл</div>
+      <div class="why">
+        <div class="wi crit"><span class="n">!</span><p><b>Сработал критичный провал КП-3 (новый в v6.1).</b> Весь кейс — и конструктор, и AI-ассистент — показали на дефолтном договоре оказания услуг, хотя клиент прямо описала свой профиль: поставка, пусконаладка и подряд технически сложного оборудования. В v5.4 такого понятия не было вообще — это несоответствие осталось незамеченным и не стоило баллов.</p></div>
+        <div class="wi"><span class="n">1</span><p><b>Два новых обязательных блока не были закрыты.</b> Автозаполнение шаблона из реального файла клиента (М1.2) и протокол разногласий по правкам участников (М2.3) — в v5.4 этих критериев не существовало, на демо их не показали, в v6.1 это стоило 13 баллов блока Б.</p></div>
+        <div class="wi"><span class="n">2</span><p><b>Выросли сами пороги зон.</b> Зелёная зона теперь начинается с 86% вместо 75% — тот же сырой процент без единого нового критерия уже попадал бы в жёлтую, а не зелёную зону.</p></div>
+        <div class="wi"><span class="n">3</span><p><b>Появился обязательный «свод по боли» перед закрытием (A4.0).</b> BDM не вернулась явно к каждой названной боли перед переходом к коммерческому предложению — в старой рубрике такого критерия не было.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="lbl">Блок А и блок Б по отдельности</div>
+      <div class="pc">
+        <div class="panel">
+          <div class="t">Блок А — переговорные критерии</div>
+          <div class="row"><span>v5.4</span><b>44 / 57 (77%)</b></div>
+          <div class="row"><span>v6.1</span><b>45 / 64 (70%)</b></div>
+        </div>
+        <div class="panel">
+          <div class="t">Блок Б — модули / ядра демо</div>
+          <div class="row"><span>v5.4</span><b>35 / 45 (78%)</b></div>
+          <div class="row"><span>v6.1</span><b>22 / 45 (49%)</b></div>
+        </div>
+      </div>
+      <p class="fn">Абсолютный балл блока А почти не изменился (44→45) — выросла только планка. Основное падение — в блоке Б: при том же максимуме (45) новые обязательные критерии и смена весов «ядер» забрали почти половину баллов.</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
